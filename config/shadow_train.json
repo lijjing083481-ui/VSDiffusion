@@ -1,0 +1,101 @@
+{
+    "name": "vs_train",
+    "phase": "train", 
+    "gpu_ids": [1],
+    "path": { 
+        "log": "logs",
+        "tb_logger": "tb_logger",
+        "results": "/xx/xx/xx/re",
+        "checkpoint": "/xx/xx/xx/checkpoint",
+        "resume_state": null
+    },
+    "datasets": {
+        "train": {
+            "name": "desobav2_train",
+            "mode": "LRHR", 
+            "dataroot": "/xx/xx/xx/desobav2",
+            "datatype": "img", 
+            "l_resolution": 1, 
+            "r_resolution": 1, 
+            "batch_size": 12,
+            "num_workers": 4, 
+            "use_shuffle": true,
+            "data_len": -1 
+        },
+        "val": {
+            "name": "desobav2_val",
+            "mode": "LRHR",
+            "dataroot": "/xx/xx/xx/desobav2",
+            "datatype": "img", 
+            "l_resolution": 1,
+            "r_resolution": 1,
+            "data_len": -1,
+            "batch_size": 1,
+            "num_workers": 2,
+            "use_shuffle": false
+        }
+    },
+    "model": {
+        "which_model_G": "sr3",
+        "finetune_norm": false,
+        "unet": {
+            "in_channel": 7,
+            "out_channel": 3,
+            "inner_channel": 64,
+            "norm_groups": 16,
+            "channel_multiplier": [
+                1,
+                2,
+                4,
+                8
+            ],
+            "attn_res": [
+                 16
+            ],
+            "res_blocks": 2,
+            "dropout": 0,
+            "image_size": 160,
+            "use_cond": true,
+            "cond_in_ch": 6,
+            "debug": false
+        },
+        "beta_schedule": { 
+            "train": {
+                "schedule": "linear",
+                "n_timestep": 1000,
+                "linear_start": 1e-4,
+                "linear_end": 0.02
+            },
+            "val": {
+                "schedule": "linear",
+                "n_timestep": 1000,
+                "linear_start": 1e-4,
+                "linear_end": 0.02
+            }
+        },
+        "diffusion": {
+            "image_size": 160,
+            "channels": 3, 
+            "conditional": true 
+        }
+    },
+    "train": {
+        "n_iter": 1e6,
+        "val_freq": 2000,
+        "save_checkpoint_freq": 6000,
+        "print_freq": 200,
+        "optimizer": {
+            "type": "adam",
+            "lr": 3e-05
+        },
+        "warmup_steps": 5000,
+        "ema_scheduler": { 
+            "step_start_ema": 5000,
+            "update_ema_every": 1,
+            "ema_decay": 0.9999
+        }
+    },
+    "wandb": {
+        "project": "distributed_high_sr_ffhq"
+    }
+}
