@@ -4,7 +4,7 @@ VSDiffusion: Taming Ill-Posed Shadow Generation via Visibility-Constrained Diffu
 
 ## Dataset
 
-DESOBAv2 can be downloaded from [Baidu_Cloud] or [Dropbox]. Place the downloaded dataset in the `desobav2` folder.
+DESOBAv2 can be downloaded from [[Baidu_Cloud]](https://pan.baidu.com/s/1Ghy9FzAJslZtdaynYbbLrQ?pwd=m8qb) or [[Dropbox]](https://www.dropbox.com/scl/fo/f71dg98aszqxtn2qs3l1c/ALS7dpAe3dBPbYbRaq10mnY?rlkey=6cm1vcma91yn06ziy3v4cxzxg&st=73ui9b1n&dl=0). Place the downloaded dataset in the `desobav2` folder.
 
 ## Our VSDiffusion
 
